@@ -1,0 +1,16 @@
+# Local config & database
+data/config.local.php
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node (screenshot script only)
+node_modules/
+package-lock.json
+package.json

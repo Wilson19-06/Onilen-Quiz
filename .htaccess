@@ -1,0 +1,18 @@
+# FlashQuiz — Apache hardening
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+  # Apache 2.4+
+</IfModule>
+
+# Prefer HTTPS when the host terminates TLS (optional; enable if you have certs)
+# RewriteEngine On
+# RewriteCond %{HTTPS} !=on
+# RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block sensitive paths if rewrite is available
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(data|scripts|includes)(/|$) - [F,L]
+</IfModule>
